@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>За теб 💖</title>
+
+<style>
+  :root{
+    --bg1:#ff758c;
+    --bg2:#ff7eb3;
+  }
+
+  body{
+    margin:0;
+    min-height:100svh;
+    overflow:hidden;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 18px;
+    color:#fff;
+  }
+
+  .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart{
+    position:absolute;
+    top:-10vh;
+    font-size:24px;
+    opacity:.9;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+  }
+  @keyframes fall{
+    to{
+      transform: translateY(120vh) translateX(var(--drift));
+      opacity: 1;
+    }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:min(720px, 94vw);
+    text-align:center;
+  }
+
+  h1{
+    margin:0 0 14px;
+    font-size: clamp(26px, 5.5vw, 44px);
+  }
+
+  .letter{
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    font-size: clamp(18px, 4.2vw, 22px);
+    line-height:1.55;
+    text-align:left;
+  }
+
+  .sig{
+    margin-top: 14px;
+    text-align:right;
+    font-weight:700;
+  }
+
+  .btnBack{
+    margin-top: 16px;
+    display:inline-block;
+    background: rgba(0,0,0,0.25);
+    color:#fff;
+    text-decoration:none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight:700;
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="hearts" id="heartsLayer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <h1>💌 Моето писмо до теб 💌</h1>
+
+    <div class="letter">
+      Любима моя,
+
+Пиша ти това писмо, защото понякога думите не ми стигат, когато те гледам, а чувствата в мен са толкова много, че имат нужда да бъдат изляти на хартия.
+
+Откакто си в живота ми, всичко има друг смисъл. Дните ми започват с мисъл за теб и завършват със същата тази мисъл. Макар че сме от скоро заедно и още не сме имали възможността да се виждаме толкова, колкото ми се иска, ти вече си най-близкият човек до сърцето ми. Липсваш ми по начин, който не мога да обясня – не просто като присъствие, а като усещане. Ти си моят мир.
+
+Искам да знаеш нещо важно. Аз не просто говоря за бъдеще с теб – аз го планирам. Готов съм да кандидатствам за ипотечен кредит, за да можем да имаме наш дом. Нашето място. Място, където ще има смях, спокойствие и любов. Място, което няма да бъде просто апартамент, а начало на нашия общ живот.
+
+Готов съм да се преместя в София заради теб. Не защото трябва, а защото искам. Защото където си ти, там искам да бъда и аз. Защото ти си човекът, с когото искам да заспивам и да се събуждам. Ти си човекът, с когото искам да градя.
+
+И ще ти кажа нещо още по-искрено – аз съм готов да ти предложа брак. Не импулсивно, не от еуфория, а от дълбока увереност, че ти си жената, с която искам да споделя живота си. Искам да ти бъда опора, партньор, приятел, семейство.
+
+Благодаря ти, че ме прие такъв, какъвто съм. Благодаря ти, че не ме съдиш за тъмното ми минало, а виждаш светлината в мен. Това, което ти направи за мен, е повече, отколкото можеш да си представиш. Ти ми даде вяра, че заслужавам любов. Че мога да бъда по-добър човек.
+
+Обичам те не просто заради начина, по който ме караш да се чувствам, а заради това коя си ти – силна, нежна, истинска. Искам да извървим този път заедно. Ръка за ръка. Каквото и да ни поднесе животът.
+
+Ти не си просто част от живота ми.
+Ти си моето бъдеще.
+
+С цялата си любов,
+Твоят човек 🤍.<br><br>
+
+      Благодаря ти, че каза <b>ДА</b> 💖<br>
+      Обещавам да направя този Свети Валентин незабравим.
+      <div class="sig">— Твоят човек 💘</div>
+    </div>
+
+    <a class="btnBack" href="index.html">⬅️ Назад</a>
+  </div>
+
+<script>
+  const heartsLayer = document.getElementById("heartsLayer");
+  const hearts = ["💗","💖","💘","💞","💓","❤️"];
+
+  function spawnHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+
+    const size = 16 + Math.random()*22;
+    const left = Math.random()*100;
+    const duration = 4 + Math.random()*4.5;
+    const drift = (Math.random()*120 - 60) + "px";
+
+    heart.style.left = left + "vw";
+    heart.style.fontSize = size + "px";
+    heart.style.animationDuration = duration + "s";
+    heart.style.setProperty("--drift", drift);
+
+    heartsLayer.appendChild(heart);
+    setTimeout(() => heart.remove(), (duration + 0.2) * 1000);
+  }
+
+  const interval = window.innerWidth < 480 ? 320 : 220;
+  setInterval(spawnHeart, interval);
+</script>
+
+</body>
+</html>
